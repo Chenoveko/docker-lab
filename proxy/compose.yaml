@@ -1,0 +1,14 @@
+services:
+  proxy:
+    image: 'jc21/nginx-proxy-manager:2.13.6'
+    container_name: proxy
+    restart: unless-stopped
+    environment:
+      TZ: "Europe/Madrid"
+    ports:
+      - '80:80' # Congratulations banner
+      - '81:81' # Admin UI
+      - '443:443' 
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
