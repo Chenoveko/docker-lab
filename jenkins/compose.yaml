@@ -1,0 +1,14 @@
+services:
+  jenkins:
+    image: jenkins_custom
+    container_name: jenkins
+    build:
+      context: jenkins_custom
+    restart: unless-stopped
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    expose:
+      - "8080"
+
+volumes:
+  jenkins_home:  

@@ -4,11 +4,13 @@ services:
     container_name: vaultwarden
     restart: unless-stopped
     environment:
-      DOMAIN: "https://mivw.duckdns.org"
+      DOMAIN: "https://docker-host.tailea9331.ts.net/"
       WEBSOCKET_ENABLED: "true"
-      ADMIN_TOKEN: "$$argon2id$$v=19$$m=65540,t=3,p=4$$R2E3MUl2QzVkcmkzM2FVL290UE9OYUpBcjBYMzM0c0c0cnA0OEFOZUU5ST0$$WoGzgSCdiV0QJ8xTBhZYP2oRoXBcmsauicodlNwGsUk"
+      ADMIN_TOKEN: "$$argon2id$$v=19$$m=65540,t=3,p=4$$TzVpamxsSGVXTHdGU21zTnFVZzhtWlZnVmQwdE1BekJQNk9ZVUkwVG1ycz0$$8nEsxlpluCwehURjIyQQzRrp5InOjM9Mjrklxg6V8L4"
     volumes:
-      - ./vw-data/:/data/
+      - vw-data:/data/
     expose:
       - "80"
 
+volumes:
+  vw-data:

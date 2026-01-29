@@ -1,3 +1,4 @@
 include:
   - vaultwarden/compose.yaml
   - proxy/compose.yaml
+  - jenkins/compose.yaml
